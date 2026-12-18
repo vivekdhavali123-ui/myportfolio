@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+:root {
+  /* Design System A — Netflix Careers */
+  --nf-bg: #201C1B;
+  --nf-accent: #E50914;
+  --nf-text-secondary: #979494;
+  --nf-text-light: #F7F5F5;
+  --nf-white: #FFFFFF;
+
+  /* Design System B — Rahul A Dharwadkar */
+  --rh-bg: #FAFAF9;
+  --rh-text: #0E0E0C;
+  --rh-text-2: #666666;
+  --rh-border: #E5E7EB;
+  --rh-dark-1: #70705C;
+  --rh-dark-2: #8C8C73;
+  --rh-light-1: #AEAE9D;
+  --rh-light-2: #D1D1C7;
+  --rh-light-3: #E8E8E3;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--rh-bg);
+    color: var(--rh-text);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--rh-bg);
+    color: var(--rh-text);
+    overflow-x: clip;
+  }
+
+  /* Focus-visible strictly: 2px outline #E50914, offset 2px */
+  *:focus-visible {
+    outline: 2px solid var(--nf-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Skip-to-content link (WCAG 2.2 AA) */
+.skip-to-content {
+  position: fixed;
+  top: -112px;
+  left: 20px;
+  z-index: 100;
+  background-color: var(--nf-bg);
+  color: var(--nf-white);
+  padding: 12px 20px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.skip-to-content:focus {
+  top: 12px;
+}
+
+/* =====================================================================
+   UNIVERSAL RESPONSIVE CONTAINER (Mobile 360px -> Tablet -> Desktop -> 4K+)
+   Uses strictly Rahul spacing tokens (20px -> 32px -> 40px -> 80px -> 112px)
+   ===================================================================== */
+.portfolio-container {
+  width: 100%;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (min-width: 640px) {
+  .portfolio-container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .portfolio-container {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .portfolio-container {
+    max-width: 1720px;
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+}
+
+@media (min-width: 2100px) {
+  .portfolio-container {
+    max-width: 2240px;
+    padding-left: 112px;
+    padding-right: 112px;
+  }
+}
+
+/* Responsive Section Vertical Rhythm (64px -> 80px -> 112px) */
+.section-rhythm {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+@media (min-width: 768px) {
+  .section-rhythm {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .section-rhythm {
+    padding-top: 112px;
+    padding-bottom: 112px;
+  }
+}
+
+/* Hero Top/Bottom Rhythm */
+.hero-rhythm {
+  padding-top: 112px;
+  padding-bottom: 64px;
+}
+
+@media (min-width: 1024px) {
+  .hero-rhythm {
+    padding-top: 156px;
+    padding-bottom: 112px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .hero-rhythm {
+    padding-top: calc(156px + 40px);
+    padding-bottom: calc(112px + 40px);
+  }
+}
+
+/* Responsive Navigation Links */
+.nav-links-list {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-link-text {
+  font-size: 13px;
+}
+
+@media (min-width: 480px) {
+  .nav-links-list {
+    gap: 20px;
+  }
+  .nav-link-text {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nav-links-list {
+    gap: 32px;
+  }
+}
+
+/* Responsive Token Display Typography (strictly bounded by System A & B tokens) */
+.hero-display-heading {
+  font-size: clamp(27px, 11vw, 93px);
+}
+
+@media (min-width: 768px) {
+  .hero-display-heading {
+    font-size: clamp(93px, 10.5vw, 160px);
+  }
+}
+
+@media (min-width: 1400px) {
+  .hero-display-heading {
+    font-size: clamp(160px, 10.5vw, 243px);
+  }
+}
+
+.section-display-heading {
+  font-size: clamp(27px, 5vw, 93px);
+}
+
+/* Responsive Project Card Sizing (279px mobile -> 279+80px desktop -> 279+112px ultrawide) */
+.project-card-size {
+  flex: 0 0 279px;
+}
+
+.project-card-thumb {
+  height: 156px;
+}
+
+@media (min-width: 1280px) {
+  .project-card-size {
+    flex: 0 0 calc(279px + 80px);
+  }
+}
+
+@media (min-width: 1920px) {
+  .project-card-size {
+    flex: 0 0 calc(279px + 112px);
+  }
+  .project-card-thumb {
+    height: calc(156px + 64px);
+  }
+}
+
+/* Nav link animated underline: scaleX 0 -> 1 origin-left, 0.3s easeBase */
+.nav-underline-link {
+  position: relative;
+  display: inline-block;
+}
+
+.nav-underline-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-underline-link:hover::after,
+.nav-underline-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Hide native scrollbar on horizontal project row */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* B) GLOBAL — Film grain (steps(1) 0.6s infinite loop, opacity ~0.04) */
+@keyframes filmGrainSteps {
+  0% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(-2%, 1%, 0); }
+  50% { transform: translate3d(1%, -2%, 0); }
+  75% { transform: translate3d(-1%, -1%, 0); }
+  100% { transform: translate3d(2%, 1%, 0); }
+}
+
+.film-grain-overlay {
+  position: fixed;
+  inset: -40px;
+  z-index: 45;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  animation: filmGrainSteps 0.6s steps(1) infinite;
+  will-change: transform;
+}
+
+.film-grain-overlay.is-static {
+  animation: none;
+}
+
+/* C) ABOUT — Slow gradient breathe (#FAFAF9 -> #E8E8E3 -> #FAFAF9, 15s easeInOut mirror) */
+@keyframes gradientBreathe {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.about-gradient-breathe {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, #FAFAF9 0%, #E8E8E3 50%, #FAFAF9 100%);
+  background-size: 200% 200%;
+  animation: gradientBreathe 15s ease-in-out infinite;
+}
+
+.about-gradient-breathe.is-static {
+  animation: none;
+  background-position: 50% 50%;
+}
+
+/* E) SKILLS MARQUEE — infinite x loop, pauses on hover */
+@keyframes marqueeXLoop {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-css-loop {
+  animation: marqueeXLoop 20s linear infinite;
+  will-change: transform;
+}
+
+.marquee-hover-pause:hover .marquee-css-loop,
+.marquee-hover-pause:focus-within .marquee-css-loop {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .film-grain-overlay,
+  .about-gradient-breathe,
+  .marquee-css-loop {
+    animation: none !important;
+  }
+}
